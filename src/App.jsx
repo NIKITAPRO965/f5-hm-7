@@ -10,69 +10,56 @@
 
 import { Component } from 'react'
 import './App.css'
-import CounterValue from './components/CounterValue'
-import Button from './components/Button'
+import initialState from "./user.json"
+import style from "./components/Users.module.css"
 
 
 class App extends Component{
 
   state = {
-    count: 0,
-    users: [
-      {
-    id: 1,
-    name: "Nikita",
-    age: 16,
-  },
-  {
-    id: 2,
-    name: "Alex",
-    age: 18,
-  },
-  {
-    id: 3,
-    name: "Maria",
-    age: 17,
-  },
-    ],
+    users: initialState,
+    filtered:"",
   }
 
-  hendleMinus =() => {
-    this.setState((prev)=>({
-      count: prev.count -1
-    }))
-  }
+  deleteUsers = (id) => {
+  this.setState((prev) => ({users: prev.users.filter((user) => user.id !== id)}))
+ }
 
-  hendlePlus =() => {
-    this.setState((prev)=>({
-      count: prev.count +1
-    }))
-  }
-
+ hendleInput = (event) => {
+  this.setState({
+    filtered: event.target.value
+  })
+ }
 
 
   render(){
-    const {count, users} = this.state
-
+    const filteredUsers = this.state.users.filter((user)=>user.name.toLowerCase().includes(this.state.filtered.toLowerCase()))
     return (
-    <>
-      <CounterValue value={count}/>
-      <div>
-        <Button text="Minus" onClick={this.hendleMinus}/>
-        <Button text="Plus" onClick={this.hendlePlus}/>
-      
-      </div>
-      <ul>{users.map(({id, name, age})=>{
-        return (
-          <li key={id}>
-            <h2>{name}</h2>
-            <p>{age}</p>
-          </li>
-        )
-      })}</ul>
-    </>
-  )
+      <>
+      <input value={this.state.filtered} name='filtered' onChange={this.hendleInput} type="text" />
+      <ul className={style.list}>
+        {filteredUsers.map((user) => {
+    return (
+    <li key={user.id} className={style.item}>
+      <h2>{user.name}</h2>
+      <p>{user.category}</p>
+      <p>{user.price}</p>
+      <p>{user.rating}</p>
+      <p>{user.inStock ? "true" : "false"}</p>
+      <p>{user.status}</p>
+      <button onClick={() => this.deleteUsers(user.id)} type='button' className={style.btn}>видалити</button>
+    </li>
+    )
+    })}
+
+      </ul>
+
+
+      </>
+    )
   }
+
+
 }
 
 
