@@ -1,0 +1,29 @@
+
+.list{
+    list-style: none;
+    display: grid;
+    justify-content: center;
+}
+
+.item {
+  border: 1px solid red;
+  padding: 10px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+    font-size: 40px;
+    color: red;
+}
+
+.btn{
+    padding: 10px 15px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    margin-top: 4px;
+}
